@@ -8,7 +8,9 @@ public record CreateFlagRequest(@NotBlank
                                 String key,
 
                                 @NotBlank
-                                String name,
+                                String name
 
-                                @NotBlank
-                                String description) { }
+                               // @NotBlank
+                               // String description
+)
+{ }
