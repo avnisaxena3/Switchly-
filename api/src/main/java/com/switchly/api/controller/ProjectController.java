@@ -1,6 +1,7 @@
 package com.switchly.api.controller;
 
 import com.switchly.api.dto.CreateProjectRequest;
+import com.switchly.api.model.Environment;
 import com.switchly.api.model.Project;
 import com.switchly.api.service.ProjectService;
 import jakarta.validation.Valid;
@@ -33,5 +34,10 @@ public class ProjectController {
     @GetMapping("/projects/{projectId}")
     public Project getById(@PathVariable UUID projectId) {
         return projectService.getById(projectId);
+    }
+
+    @GetMapping("/projects/{projectId}/environments")
+    public List<Environment> getEnvironmentByProjectId(@PathVariable UUID projectId) {
+        return projectService.getEnvironments(projectId);
     }
 }
